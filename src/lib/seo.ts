@@ -171,3 +171,110 @@ export function constructPageMetadata({
 
   return metadata
 }
+
+export interface HomeJsonLdParams {
+  locale: string
+  description: string
+  jobTitle: string
+  baseUrl?: string
+}
+
+export function buildHomeJsonLd({
+  locale,
+  description,
+  jobTitle,
+  baseUrl = getBaseUrl(),
+}: HomeJsonLdParams): Record<string, unknown> {
+  const homeUrl = `${baseUrl}/${locale}`
+  const personId = `${baseUrl}/#person`
+  const websiteId = `${baseUrl}/#website`
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': websiteId,
+        url: baseUrl,
+        name: siteConfig.name,
+        description,
+        inLanguage: [...routing.locales],
+        publisher: { '@id': personId },
+      },
+      {
+        '@type': 'Person',
+        '@id': personId,
+        name: siteConfig.author.name,
+        url: homeUrl,
+        image: `${baseUrl}/me.webp`,
+        jobTitle,
+        description,
+        email: siteConfig.links.email,
+        sameAs: [
+          siteConfig.links.github,
+          siteConfig.links.linkedin,
+          siteConfig.links.youtube,
+          siteConfig.links.facebook,
+        ],
+        knowsAbout: [
+          'React',
+          'Next.js',
+          'TypeScript',
+          'Node.js',
+          'Full-Stack Web Development',
+          'Frontend Architecture',
+          'PostgreSQL',
+          'Tailwind CSS',
+        ],
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${homeUrl}#webpage`,
+        url: homeUrl,
+        name: `${siteConfig.author.name} — ${jobTitle}`,
+        inLanguage: locale,
+        isPartOf: { '@id': websiteId },
+        mainEntity: { '@id': personId },
+      },
+    ],
+  }
+}
+
+export interface BreadcrumbItem {
+  name: string
+  pathname: string
+}
+
+export interface BreadcrumbJsonLdParams {
+  locale: string
+  items: readonly BreadcrumbItem[]
+  baseUrl?: string
+}
+
+export function buildBreadcrumbJsonLd({
+  locale,
+  items,
+  baseUrl = getBaseUrl(),
+}: BreadcrumbJsonLdParams): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => {
+      const cleanPath =
+        item.pathname === '/'
+          ? ''
+          : item.pathname.startsWith('/')
+            ? item.pathname
+            : item.pathname
+              ? `/${item.pathname}`
+              : ''
+
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        item: `${baseUrl}/${locale}${cleanPath}`,
+      }
+    }),
+  }
+}

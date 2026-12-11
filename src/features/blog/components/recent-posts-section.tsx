@@ -1,10 +1,10 @@
 import { ArrowRight } from 'lucide-react'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { AnimatedText } from '@/components/ui/animated-text'
 import { Badge } from '@/components/ui/badge'
 import { LinkButton } from '@/components/ui/button'
 import { Section, SectionTitle } from '@/components/ui/section'
-import { getPublishedPosts } from '@/features/blog/services/posts-service'
+import { getCachedPublishedPosts } from '@/features/blog/services/blog-cache'
 import { BlogCard } from './blog-card'
 
 interface RecentPostsSectionProps {
@@ -13,9 +13,9 @@ interface RecentPostsSectionProps {
 }
 
 export async function RecentPostsSection({ limit = 3, className }: RecentPostsSectionProps) {
-  const t = await getTranslations('features.blog.reader')
+  const [t, locale] = await Promise.all([getTranslations('features.blog.reader'), getLocale()])
 
-  const [err, res] = await getPublishedPosts({ limit })
+  const [err, res] = await getCachedPublishedPosts({ limit, locale })
   const posts = res?.posts ?? []
 
   return (

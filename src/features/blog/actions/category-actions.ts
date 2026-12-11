@@ -1,6 +1,5 @@
 'use server'
 
-import { revalidateLocalizedPaths } from '@/lib/actions/revalidate-localized-paths'
 import { runAuthorizedAction } from '@/lib/actions/run-authorized-action'
 import type { Result } from '@/utils/result'
 import {
@@ -13,6 +12,7 @@ import {
   type UpdateCategoryInput,
   updateCategorySchema,
 } from '../schemas/category-schema'
+import { revalidateBlogCache } from '../services/blog-cache'
 import {
   createCategory,
   type DeleteCategoryResult,
@@ -26,7 +26,10 @@ import {
 import type { AdminCategoryItem, CategoryError } from '../types'
 
 function revalidateCategoryPaths() {
-  revalidateLocalizedPaths(['/blog', '/dashboard/posts', '/dashboard/categories'])
+  revalidateBlogCache({
+    includeCategories: true,
+    extraPaths: ['/dashboard/categories'],
+  })
 }
 
 export async function createCategoryAction(

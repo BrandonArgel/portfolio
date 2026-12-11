@@ -11,13 +11,13 @@ import { PostCommentsSection } from '@/features/blog/components/comments'
 import { EditPostButton } from '@/features/blog/components/public/edit-post-button'
 import { PostViewTracker } from '@/features/blog/components/public/post-view-tracker'
 import { TranslationFallbackBanner } from '@/features/blog/components/public/translation-fallback-banner'
+import {
+  getCachedPostTranslationsByGroupId,
+  getCachedPublishedPostBySlug,
+} from '@/features/blog/services/blog-cache'
 import { isPostBookmarkedByUser } from '@/features/blog/services/bookmarks-service'
 import { getPostLikeStatus } from '@/features/blog/services/likes-service'
-import {
-  getPostTranslationFallback,
-  getPostTranslationsByGroupId,
-  getPublishedPostBySlug,
-} from '@/features/blog/services/posts-service'
+import { getPostTranslationFallback } from '@/features/blog/services/posts-service'
 import {
   buildBlogPostingJsonLd,
   buildBlogPostMetadata,
@@ -28,6 +28,7 @@ import {
 import { redirect } from '@/i18n/navigation'
 import { type Locale, routing } from '@/i18n/routing'
 import { getOptionalSession } from '@/lib/auth/get-optional-session'
+import { buildBreadcrumbJsonLd } from '@/lib/seo'
 import { assertNever } from '@/utils/result'
 
 interface BlogPostPageProps {
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const safeLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale
   const t = await getTranslations({ locale: safeLocale, namespace: 'features.blog.reader' })
 
-  const [err, post] = await getPublishedPostBySlug(slug, safeLocale)
+  const [err, post] = await getCachedPublishedPostBySlug(slug, safeLocale)
 
   if (err || !post) {
     return {
@@ -52,7 +53,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 
   const siblings = post.translationGroupId
-    ? await getPostTranslationsByGroupId(post.translationGroupId)
+    ? await getCachedPostTranslationsByGroupId(post.translationGroupId)
     : []
 
   return buildBlogPostMetadata({ ...post, requestedLocale: safeLocale }, siblings)
@@ -61,10 +62,13 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug, locale } = await params
   const activeLocale = locale as Locale
-  const t = await getTranslations('features.blog.reader')
+  const [t, tNav] = await Promise.all([
+    getTranslations('features.blog.reader'),
+    getTranslations('components.nav'),
+  ])
 
   const [[err, post], session] = await Promise.all([
-    getPublishedPostBySlug(slug, locale),
+    getCachedPublishedPostBySlug(slug, locale),
     getOptionalSession(),
   ])
 
@@ -126,9 +130,19 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     wordCount: stripMarkdown(post.content).split(' ').filter(Boolean).length,
   })
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd({
+    locale: post.locale,
+    items: [
+      { name: tNav('home'), pathname: '/' },
+      { name: tNav('blog'), pathname: '/blog' },
+      { name: post.title, pathname: `/blog/${post.slug}` },
+    ],
+  })
+
   return (
     <>
       <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       <PostViewTracker postId={post.id} />
       <Section withGlow containerClassName="max-w-4xl">
         {showFallbackBanner && (

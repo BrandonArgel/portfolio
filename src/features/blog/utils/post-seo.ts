@@ -316,6 +316,7 @@ export function buildBlogPostingJsonLd(
     },
     author: {
       '@type': 'Person',
+      '@id': `${baseUrl}/#person`,
       name: input.authorName,
       url: siteConfig.author.url,
       ...(authorImageUrl ? { image: authorImageUrl } : {}),

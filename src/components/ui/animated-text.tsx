@@ -39,8 +39,9 @@ export const AnimatedText = ({ text, className = '' }: AnimatedTextProps) => {
 
   return (
     <span ref={containerRef} className={cn('inline-flex flex-wrap gap-x-[0.25em]', className)}>
+      <span className="sr-only">{text}</span>
       {words.map((word, wordIndex) => (
-        <span key={wordIndex} className="inline-flex overflow-hidden">
+        <span key={wordIndex} aria-hidden="true" className="inline-flex overflow-hidden">
           {word.split('').map((letter) => {
             const currentDelayIndex = letterCount++
 

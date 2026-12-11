@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import { headers } from 'next/headers'
 import { getTranslations } from 'next-intl/server'
+import { JsonLd } from '@/components/seo/json-ld'
 import { Section } from '@/components/ui/section'
 import {
   BlogFeed,
@@ -8,14 +8,14 @@ import {
   BlogPagination,
   BlogSidebar,
 } from '@/features/blog/components/public'
-import { getUserBookmarkedPosts } from '@/features/blog/services/bookmarks-service'
 import {
-  countTotalPublishedPosts,
-  getAllCategories,
-  getPublishedPosts,
-} from '@/features/blog/services/posts-service'
-import { auth } from '@/lib/auth/auth'
-import { constructPageMetadata } from '@/lib/seo'
+  getCachedAllCategories,
+  getCachedPublishedPosts,
+  getCachedTotalPublishedPosts,
+} from '@/features/blog/services/blog-cache'
+import { getUserBookmarkedPosts } from '@/features/blog/services/bookmarks-service'
+import { getOptionalSession } from '@/lib/auth/get-optional-session'
+import { buildBreadcrumbJsonLd, constructPageMetadata } from '@/lib/seo'
 import { assertNever } from '@/utils/result'
 
 interface BlogPageProps {
@@ -50,19 +50,26 @@ export default async function BlogPage({ params, searchParams }: BlogPageProps) 
   const currentPage = Math.max(1, Number(resolvedParams?.page) || 1)
   const limit = 9
 
-  const [[postsErr, paginatedData], [categoriesErr, categoriesData], totalPublishedCount, session] =
-    await Promise.all([
-      getPublishedPosts({
-        categorySlug,
-        searchQuery,
-        page: currentPage,
-        limit,
-        sortBy: sortParam,
-      }),
-      getAllCategories(locale),
-      countTotalPublishedPosts(locale),
-      auth.api.getSession({ headers: await headers() }),
-    ])
+  const [
+    [postsErr, paginatedData],
+    [categoriesErr, categoriesData],
+    totalPublishedCount,
+    session,
+    tNav,
+  ] = await Promise.all([
+    getCachedPublishedPosts({
+      locale,
+      categorySlug,
+      searchQuery,
+      page: currentPage,
+      limit,
+      sortBy: sortParam,
+    }),
+    getCachedAllCategories(locale),
+    getCachedTotalPublishedPosts(locale),
+    getOptionalSession(),
+    getTranslations('components.nav'),
+  ])
 
   const userId = session?.user?.id
   const isAuthenticated = Boolean(userId)
@@ -140,37 +147,48 @@ export default async function BlogPage({ params, searchParams }: BlogPageProps) 
   const activeCategory = categories.find((c) => c.slug === categorySlug)
   const activeCategoryName = activeCategory ? activeCategory.name : undefined
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd({
+    locale,
+    items: [
+      { name: tNav('home'), pathname: '/' },
+      { name: tNav('blog'), pathname: '/blog' },
+    ],
+  })
+
   return (
-    <Section
-      withGlow
-      topGlowColor="bg-primary/10"
-      bottomGlowColor="bg-secondary/10"
-      className="my-10 sm:my-16"
-      containerClassName="flex flex-col group/anim"
-    >
-      <BlogHeader resultsCount={totalCount} />
+    <>
+      <JsonLd data={breadcrumbJsonLd} />
+      <Section
+        withGlow
+        topGlowColor="bg-primary/10"
+        bottomGlowColor="bg-secondary/10"
+        className="my-10 sm:my-16"
+        containerClassName="flex flex-col group/anim"
+      >
+        <BlogHeader resultsCount={totalCount} />
 
-      <div className="flex flex-col lg:flex-row gap-8 items-start w-full">
-        <BlogSidebar
-          categories={categories}
-          totalCount={totalPublishedCount || totalCount}
-          categoryCounts={categoryCounts}
-          bookmarkedPosts={bookmarkedPosts}
-          trendingPosts={trendingPosts}
-          isAuthenticated={isAuthenticated}
-        />
+        <div className="flex flex-col lg:flex-row gap-8 items-start w-full">
+          <BlogSidebar
+            categories={categories}
+            totalCount={totalPublishedCount || totalCount}
+            categoryCounts={categoryCounts}
+            bookmarkedPosts={bookmarkedPosts}
+            trendingPosts={trendingPosts}
+            isAuthenticated={isAuthenticated}
+          />
 
-        <BlogFeed
-          posts={posts}
-          totalCount={totalCount}
-          activeCategoryName={activeCategoryName}
-          currentPage={currentPage}
-          limit={limit}
-          isAuthenticated={isAuthenticated}
-        >
-          {totalPages > 1 && <BlogPagination currentPage={currentPage} totalPages={totalPages} />}
-        </BlogFeed>
-      </div>
-    </Section>
+          <BlogFeed
+            posts={posts}
+            totalCount={totalCount}
+            activeCategoryName={activeCategoryName}
+            currentPage={currentPage}
+            limit={limit}
+            isAuthenticated={isAuthenticated}
+          >
+            {totalPages > 1 && <BlogPagination currentPage={currentPage} totalPages={totalPages} />}
+          </BlogFeed>
+        </div>
+      </Section>
+    </>
   )
 }

@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { JsonLd } from '@/components/seo/json-ld'
 import { AboutSection } from '@/features/about'
-import { constructPageMetadata } from '@/lib/seo'
+import { buildBreadcrumbJsonLd, constructPageMetadata } from '@/lib/seo'
+
+export const revalidate = 86400
 
 interface AboutPageProps {
   params: Promise<{ locale: string }>
@@ -19,6 +22,21 @@ export async function generateMetadata({ params }: AboutPageProps): Promise<Meta
   })
 }
 
-export default function AboutPage() {
-  return <AboutSection />
+export default async function AboutPage({ params }: AboutPageProps) {
+  const [{ locale }, tNav] = await Promise.all([params, getTranslations('components.nav')])
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd({
+    locale,
+    items: [
+      { name: tNav('home'), pathname: '/' },
+      { name: tNav('about'), pathname: '/about' },
+    ],
+  })
+
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd} />
+      <AboutSection />
+    </>
+  )
 }

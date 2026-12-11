@@ -326,6 +326,7 @@ describe('buildBlogPostingJsonLd', () => {
     expect(data.keywords).toBe('TypeScript, Next.js')
     expect(data.author).toEqual({
       '@type': 'Person',
+      '@id': `${BASE}/#person`,
       name: 'Brandon',
       url: siteConfig.author.url,
       image: `${BASE}/uploads/avatar.png`,

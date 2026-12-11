@@ -14,6 +14,7 @@ import {
   togglePublishStatusSchema,
   validateSavePostInput,
 } from '../schemas/post-schema'
+import { revalidateBlogCache } from '../services/blog-cache'
 import {
   type DeletePostResult,
   type DiscardDraftResult,
@@ -27,11 +28,7 @@ import {
 import type { PostError } from '../types'
 
 function revalidatePostPaths(slug: string, previousSlug?: string | null) {
-  const paths = ['/blog', `/blog/${slug}`, '/dashboard/posts']
-  if (previousSlug && previousSlug !== slug) {
-    paths.push(`/blog/${previousSlug}`)
-  }
-  revalidateLocalizedPaths(paths)
+  revalidateBlogCache({ slug, previousSlug })
 }
 
 export async function savePostAction(

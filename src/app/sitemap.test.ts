@@ -60,6 +60,12 @@ describe('sitemap', () => {
     expect(urls.some((url) => url.endsWith('/en'))).toBe(true)
     expect(urls.some((url) => url.endsWith('/es/blog'))).toBe(true)
     expect(urls.some((url) => url.endsWith('/fr/contact'))).toBe(true)
+    expect(urls.some((url) => url.endsWith('/en/resume'))).toBe(true)
+
+    // Static routes share a stable lastModified timestamp rather than new Date()
+    const homeEntry = entries.find((entry) => entry.url.endsWith('/en'))
+    const aboutEntry = entries.find((entry) => entry.url.endsWith('/en/about'))
+    expect(homeEntry?.lastModified).toEqual(aboutEntry?.lastModified)
 
     // Published posts appear at their native post.locale URL
     const enPostEntry = entries.find((entry) => entry.url.endsWith('/en/blog/architecture-guide'))

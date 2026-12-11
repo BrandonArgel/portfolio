@@ -8,10 +8,10 @@ import { z } from 'zod'
 import { db } from '@/db'
 import { posts, postsToCategories } from '@/db/schema'
 import { LOCALES } from '@/i18n/routing'
-import { revalidateLocalizedPaths } from '@/lib/actions/revalidate-localized-paths'
 import { verifyAccess } from '@/lib/auth/verify-access'
 import { error, okay, type Result } from '@/utils/result'
 import { isValidPostSlug } from '../schemas/post-schema'
+import { revalidateBlogCache } from '../services/blog-cache'
 import type { TranslatePostError } from '../types/errors'
 
 const translateSchema = z.object({
@@ -45,7 +45,7 @@ function isDuplicateSlugConstraintError(thrown: unknown): boolean {
 }
 
 function revalidateTranslatedPostPaths() {
-  revalidateLocalizedPaths(['/dashboard/posts', '/blog'])
+  revalidateBlogCache()
 }
 
 export async function translatePostAction(

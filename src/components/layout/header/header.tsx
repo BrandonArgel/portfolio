@@ -1,17 +1,13 @@
 import { getTranslations } from 'next-intl/server'
 import { Logo } from '@/components/shared/logo'
 import { Link } from '@/i18n/navigation'
-import { getOptionalSession } from '@/lib/auth/get-optional-session'
 import { CommandPalette } from '../command-palette'
 import { DesktopNav } from './ui/desktop-nav'
 import { MobileNav } from './ui/mobile-nav'
 import { UserPreferencesMenu } from './ui/user-menu'
 
 export async function Header() {
-  const [session, t] = await Promise.all([
-    getOptionalSession(),
-    getTranslations('components.layout.header'),
-  ])
+  const t = await getTranslations('components.layout.header')
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-md transition-colors supports-backdrop-filter:bg-background/60">
@@ -28,7 +24,7 @@ export async function Header() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <CommandPalette />
-          <UserPreferencesMenu initialSession={session} className="hidden xl:inline-flex" />
+          <UserPreferencesMenu className="hidden xl:inline-flex" />
           <MobileNav className="inline-flex xl:hidden" />
         </div>
       </div>
