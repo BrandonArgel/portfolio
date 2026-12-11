@@ -28,19 +28,11 @@ export async function Footer() {
     { href: '/', label: tNav('home') },
     { href: '/about', label: tNav('about') },
     { href: '/contact', label: tNav('contact') },
-    { href: '/services', label: tNav('services') },
   ]
 
-  const contentLinks = [
-    { href: '/blog', label: tNav('blog') },
-    { href: '/courses', label: tNav('courses') },
-  ]
+  const contentLinks = [{ href: '/blog', label: tNav('blog') }]
 
-  const resourceLinks = [
-    { href: '/tools', label: tNav('tools') },
-    { href: '/snippets', label: tNav('snippets') },
-    { href: '/resume', label: tNav('resume') },
-  ]
+  const resourceLinks = [{ href: '/resume', label: tNav('resume') }]
 
   return (
     <footer className="border-t border-border/40 bg-background/95 pt-16 backdrop-blur-md">
@@ -114,9 +106,6 @@ export async function Footer() {
             </Link>
             <Link href="/terms-of-service" className="transition-colors hover:text-foreground">
               {t('legal.terms')}
-            </Link>
-            <Link href="/cookies-policy" className="transition-colors hover:text-foreground">
-              {t('legal.cookies')}
             </Link>
           </div>
         </div>

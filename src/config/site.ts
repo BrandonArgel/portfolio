@@ -15,6 +15,8 @@ function normalizeBaseUrl(raw: string): string | null {
   }
 }
 
+const PRODUCTION_SITE_URL = 'https://brandonargel.com'
+
 export function getBaseUrl(): string {
   const candidates = [
     process.env.NEXT_PUBLIC_APP_URL,
@@ -28,7 +30,7 @@ export function getBaseUrl(): string {
     if (normalized) return normalized
   }
 
-  return 'http://localhost:3000'
+  return process.env.NODE_ENV === 'production' ? PRODUCTION_SITE_URL : 'http://localhost:3000'
 }
 
 export const siteConfig = {

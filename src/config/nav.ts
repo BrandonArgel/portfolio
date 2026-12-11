@@ -1,16 +1,4 @@
-import {
-  BookOpen,
-  Code2,
-  FileText,
-  GraduationCap,
-  Home,
-  Layers,
-  Mail,
-  Moon,
-  Sparkles,
-  Sun,
-  User,
-} from 'lucide-react'
+import { BookOpen, FileText, Home, Mail, Moon, Sun, User } from 'lucide-react'
 
 import type messages from '@/messages/en.json'
 
@@ -65,58 +53,9 @@ export const navConfig: NavItem[] = [
     ],
   },
   {
-    titleKey: 'content_section',
-    color: 'cyan',
-    items: [
-      {
-        titleKey: 'blog',
-        href: '/blog',
-        descriptionKey: 'blog_description',
-        icon: BookOpen,
-      },
-      {
-        titleKey: 'courses',
-        href: '/courses',
-        descriptionKey: 'courses_description',
-        icon: GraduationCap,
-      },
-    ],
-  },
-  {
-    titleKey: 'resources_section',
-    color: 'emerald',
-    items: [
-      {
-        titleKey: 'snippets',
-        href: '/resources/snippets',
-        descriptionKey: 'snippets_description',
-        icon: Code2,
-      },
-      {
-        titleKey: 'tools',
-        href: '/resources/tools',
-        descriptionKey: 'tools_description',
-        icon: Layers,
-      },
-    ],
-  },
-  {
-    titleKey: 'services_section',
-    color: 'purple',
-    items: [
-      {
-        titleKey: 'web_development',
-        href: '/services/web-development',
-        descriptionKey: 'web_development_description',
-        icon: Sparkles,
-      },
-      {
-        titleKey: 'full_stack_development',
-        href: '/services/full-stack',
-        descriptionKey: 'full_stack_development_description',
-        icon: Layers,
-      },
-    ],
+    titleKey: 'blog',
+    href: '/blog',
+    icon: BookOpen,
   },
 ]
 

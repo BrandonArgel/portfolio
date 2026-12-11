@@ -1211,9 +1211,9 @@
       }
     },
     "hero": {
-      "badge": "Hola, soy Brandon Argel",
-      "title_line1": "Empoderando",
-      "title_line2": "Mentes e Inspirando el Cambio",
+      "badge": "Empoderando Mentes e Inspirando el Cambio",
+      "title_line1": "Hola, yo soy",
+      "title_line2": "Brandon Argel",
       "description": "Desarrollador Full Stack especializado en React, Next.js y TypeScript, dedicado a crear aplicaciones web de alto rendimiento, arquitecturas backend escalables y experiencias de usuario excepcionales.",
       "skills": [
         "React",
@@ -1261,6 +1261,118 @@
         },
         "whatsapp": {
           "label": "Envíame un mensaje de WhatsApp"
+        }
+      }
+    },
+    "resume": {
+      "header": {
+        "badge": "Currículum Vitae",
+        "role": "Ingeniero Frontend & Full-Stack Senior",
+        "contact_aria": "Datos de contacto y perfiles",
+        "summary": "Ingeniero Frontend / Full-Stack Senior con más de 5 años de experiencia diseñando y desplegando aplicaciones en el ecosistema de React, Next.js y TypeScript. Experiencia desarrollando interfaces multi-dashboard y flujos de datos asíncronos, priorizando la optimización de rendimiento frontend y la mitigación de deuda técnica. Gestión de entregas de extremo a extremo con pipelines de CI/CD y estrategias integrales de pruebas con Jest y React Testing Library para garantizar la estabilidad en producción."
+      },
+      "actions": {
+        "download_cv": "Descargar CV",
+        "contact": "Contáctame"
+      },
+      "sections": {
+        "summary": "Resumen Profesional",
+        "skills": "Experiencia Técnica",
+        "experience": "Experiencia Laboral",
+        "education": "Educación",
+        "projects": "Proyectos Destacados",
+        "languages": "Idiomas"
+      },
+      "skills": {
+        "subtitle": "Tecnologías principales, frameworks, suites de pruebas y herramientas de infraestructura utilizadas en producción.",
+        "categories": {
+          "frontend_ecosystem": "Ecosistema Frontend",
+          "api_state": "APIs y Gestión de Estado",
+          "backend_databases": "Backend y Bases de Datos",
+          "testing": "Pruebas y Calidad",
+          "devops_architecture": "DevOps y Arquitectura",
+          "tools_environment": "Herramientas y Entorno"
+        }
+      },
+      "experience": {
+        "subtitle": "Más de 5 años entregando aplicaciones web escalables, arquitecturas resilientes y resultados de ingeniería de alto impacto.",
+        "items": {
+          "tcs": {
+            "role": "Ingeniero de Software",
+            "period": "Diciembre 2025 – Presente",
+            "highlights": [
+              "Ejecuté el primer despliegue exitoso a producción del proyecto en dos meses al mitigar la deuda técnica en una base de código inestable como único desarrollador frontend.",
+              "Diseñé una interfaz modular multi-dashboard con React, TypeScript y Tailwind CSS, mejorando el tiempo hasta la interactividad (TTI).",
+              "Aseguré la estabilidad de la aplicación estableciendo una estrategia integral de pruebas con Jest y React Testing Library, elevando la cobertura al 100% y resolviendo vulnerabilidades críticas de dependencias.",
+              "Integré la arquitectura frontend con las APIs del backend para garantizar la alineación y el flujo de datos del sistema bajo plazos estrictos de producción."
+            ]
+          },
+          "cognizant": {
+            "role": "Ingeniero Frontend",
+            "period": "Julio 2023 – Octubre 2025",
+            "highlights": [
+              "Desarrollé aplicaciones web listas para producción con React y TypeScript, optimizando el rendimiento del sistema y la mantenibilidad del código.",
+              "Reduje el tiempo de resolución (TTR) de incidencias críticas de UI/UX mediante depuración focalizada y optimización de rendimiento.",
+              "Colaboré con equipos multidisciplinarios en un entorno Agile para ejecutar integraciones de API y entregar interfaces de usuario dentro de los plazos de cada sprint."
+            ]
+          },
+          "platzi": {
+            "role": "Especialista en Control de Calidad y SEO (Quality Check & SEO Associate)",
+            "period": "Mayo 2022 – Mayo 2023",
+            "highlights": [
+              "Estandaricé contenido educativo en coordinación con equipos técnicos multidisciplinarios, respaldando la experiencia de aprendizaje de más de 3 millones de estudiantes en Latinoamérica.",
+              "Reduje en un 66% los errores técnicos y de contenido reportados por usuarios mediante la implementación de estrategias de auditoría interna basadas en datos.",
+              "Ejecuté la reestructuración técnica de cursos de tecnología aplicando mejores prácticas de SEO, incrementando el descubrimiento orgánico y la participación estudiantil."
+            ]
+          },
+          "consultora_blockchain": {
+            "role": "Ingeniero Frontend",
+            "period": "Septiembre 2021 – Marzo 2022",
+            "highlights": [
+              "Desarrollé una aplicación web para el municipio de La Paz utilizando React, Next.js y Redux-Saga para gestionar flujos complejos de datos asíncronos.",
+              "Refactoricé interfaces de usuario para mantener accesibilidad y tiempos de carga inferiores a un segundo, optimizando la gestión de estado asíncrono para consultas de alto volumen."
+            ]
+          }
+        }
+      },
+      "education": {
+        "subtitle": "Formación formal en ciencias de la computación y especialización en ingeniería frontend.",
+        "items": {
+          "politecnica": {
+            "program": "Tecnólogo Profesional en Informática",
+            "period": "Agosto 2017 – Julio 2021",
+            "highlight": "Adquirí una base integral en ciencias de la computación, arquitectura de software y desarrollo web full-stack."
+          },
+          "platzi_master": {
+            "program": "Desarrollo Frontend",
+            "period": "Enero 2022 – Junio 2022",
+            "highlight": "Seleccionado entre el 0.01% superior de estudiantes para un programa élite de ingeniería de software guiado por mentoría."
+          }
+        }
+      },
+      "projects": {
+        "subtitle": "Aplicaciones web en producción seleccionadas, diseñadas con foco en rendimiento, seguridad y experiencia de usuario.",
+        "items": {
+          "brandscope": {
+            "description": "Aplicación web de descubrimiento de películas y series para explorar títulos, fichas detalladas, calificaciones y catálogos curados con una interfaz rápida y responsiva."
+          },
+          "securitytool": {
+            "description": "Aplicación web de utilidades de seguridad para generar contraseñas criptográficas seguras y almacenar y administrar credenciales de forma protegida."
+          }
+        }
+      },
+      "languages": {
+        "items": {
+          "spanish": {
+            "name": "Español",
+            "detail": "Lengua materna",
+            "level": "Nativo"
+          },
+          "english": {
+            "name": "Inglés",
+            "detail": "Competencia profesional completa",
+            "level": "C1"
+          }
         }
       }
     },
@@ -1442,7 +1554,8 @@
     "root": {
       "title": "Brandon Argel - Desarrollador Full Stack & Especialista UI/UX",
       "description": "Desarrollador Full Stack especializado en React, Next.js y TypeScript. Creando aplicaciones web de alto rendimiento y arquitecturas escalables.",
-      "keywords": "Desarrollador Full Stack, React, Next.js, TypeScript, Node.js, Desarrollo Web, Portafolio, Brandon Argel"
+      "keywords": "Desarrollador Full Stack, React, Next.js, TypeScript, Node.js, Desarrollo Web, Portafolio, Brandon Argel",
+      "job_title": "Ingeniero Frontend & Full-Stack Senior"
     },
     "about": {
       "title": "Acerca de mí",

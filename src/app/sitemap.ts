@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getBaseUrl } from '@/config/site'
 import { type AppDatabase, db } from '@/db'
+import { getCachedSitemapPosts } from '@/features/blog/services/blog-cache'
 import { getAllPublishedPostsForSitemap } from '@/features/blog/services/posts-service'
 import {
   buildPostLanguageAlternates,
@@ -9,12 +10,14 @@ import {
 } from '@/features/blog/utils/post-seo'
 import { routing } from '@/i18n/routing'
 
+const STATIC_ROUTES_LAST_MODIFIED = new Date('2026-12-11T00:00:00Z')
+
 const STATIC_ROUTES = [
   { path: '', priority: 1.0, changeFrequency: 'weekly' as const },
   { path: '/about', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/blog', priority: 0.9, changeFrequency: 'daily' as const },
   { path: '/contact', priority: 0.7, changeFrequency: 'monthly' as const },
-  { path: '/resume', priority: 0.7, changeFrequency: 'monthly' as const },
+  { path: '/resume', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly' as const },
   { path: '/terms-of-service', priority: 0.3, changeFrequency: 'yearly' as const },
 ]
@@ -35,7 +38,7 @@ export default async function sitemap(database: AppDatabase = db): Promise<Metad
     for (const locale of routing.locales) {
       sitemapEntries.push({
         url: `${baseUrl}/${locale}${route.path}`,
-        lastModified: new Date(),
+        lastModified: STATIC_ROUTES_LAST_MODIFIED,
         changeFrequency: route.changeFrequency,
         priority: route.priority,
         alternates: {
@@ -45,7 +48,8 @@ export default async function sitemap(database: AppDatabase = db): Promise<Metad
     }
   }
 
-  const publishedPosts = await getAllPublishedPostsForSitemap(database)
+  const publishedPosts =
+    database === db ? await getCachedSitemapPosts() : await getAllPublishedPostsForSitemap(database)
 
   const translationsByGroup = new Map<string, PostTranslationRef[]>()
 

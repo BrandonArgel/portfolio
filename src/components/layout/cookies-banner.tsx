@@ -2,7 +2,7 @@
 
 import { Cookie, X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { setCookieConsent } from '@/features/shared/actions/cookies-action'
 import { Link } from '@/i18n/navigation'
@@ -10,9 +10,18 @@ import { track } from '@/lib/analytics/events'
 import { assertNever } from '@/utils/result'
 
 export function CookieBanner() {
-  const [isVisible, setIsVisible] = useState(true)
+  const [isVisible, setIsVisible] = useState(false)
   const t = useTranslations('components.layout.cookie_banner')
   const tGlobal = useTranslations('common.actions')
+
+  useEffect(() => {
+    const hasConsentCookie = document.cookie
+      .split('; ')
+      .some((entry) => entry.startsWith('cookie-consent='))
+    if (!hasConsentCookie) {
+      setIsVisible(true)
+    }
+  }, [])
 
   const persistConsent = async (accepted: boolean) => {
     setIsVisible(false)
@@ -40,7 +49,7 @@ export function CookieBanner() {
         <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
         <p className="text-sm text-muted-foreground">
           {t('message')}{' '}
-          <Link href="/legal/privacy-policy" className="underline hover:text-primary">
+          <Link href="/privacy-policy" className="underline hover:text-primary">
             {t('privacy_policy')}
           </Link>
           .
